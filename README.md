@@ -1,29 +1,28 @@
 <div align="center">
 
-<img src="assets/brand/m7wall_logo_512.png" width="128" alt="M7Wallpaper logo">
+<img src="assets/brand/m7wall_logo_512.png" width="128" alt="VN Wallpaper logo">
 
-# ✨ M7Wallpaper
+# ✨ VN Wallpaper
 
 **Your desktop, alive.**&nbsp; Videos and shaders as lightweight live wallpapers — native Rust, Direct3D 12, zero bloat.
 
 <p>
-  <a href="https://github.com/aamir-dev7/M7Wall/actions/workflows/windows-build.yml">
-    <img src="https://github.com/aamir-dev7/M7Wall/actions/workflows/windows-build.yml/badge.svg" alt="Windows build">
+  <a href="https://github.com/venome0880-glitch/VNWallpaper/actions/workflows/windows-build.yml">
+    <img src="https://github.com/venome0880-glitch/VNWallpaper/actions/workflows/windows-build.yml/badge.svg" alt="Windows build">
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&logo=windows" alt="Windows 10 / 11 x64">
   <img src="https://img.shields.io/badge/Rust-2024-DEA584?style=flat-square&logo=rust" alt="Rust 2024">
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
 </p>
 
-<a href="https://github.com/aamir-dev7">GitHub</a> ·
-<a href="https://www.youtube.com/@Minatodev7">YouTube</a> ·
-<a href="https://discord.gg/wKncq53GpF"><img src="assets/icons/discord-blurple.svg" width="18" alt=""> Discord</a>
+<a href="https://github.com/venome0880-glitch">GitHub</a> ·
+<a href="https://discord.gg/f5XRehMpz4"><img src="assets/icons/discord-blurple.svg" width="18" alt=""> Discord</a>
 
 </div>
 
 ---
 
-M7Wallpaper plays your own **videos and shaders** as desktop wallpapers. A tiny always-on daemon handles playback and the tray icon; **Studio** is a separate app for your library and settings — closing Studio never stops the wallpaper.
+VN Wallpaper plays your own **videos and shaders** as desktop wallpapers. A tiny always-on daemon handles playback and the tray icon; **Studio** is a separate app for your library and settings — closing Studio never stops the wallpaper.
 
 ## 🌟 Features
 
@@ -41,7 +40,7 @@ M7Wallpaper plays your own **videos and shaders** as desktop wallpapers. A tiny 
 Library cards show a **muted live preview on hover** — move away to stop it, click to apply. On a fresh install, 3 shipped reactive example shaders are pre-loaded into your library (`shaders\examples`): `anime_multiverse` (night ocean, chakra orb, fire wisps), `nebula_drift` (parallax deep-space nebula) and `synthwave_grid` (retro sun + perspective grid).
 
 <div align="center">
-  <img src="assets/screenshots/studio.png" width="860" alt="M7Wallpaper Studio — library with live shader previews">
+  <img src="assets/screenshots/studio.png" width="860" alt="VN Wallpaper Studio — library with live shader previews">
 </div>
 
 ## ⚡ Performance (measured on real hardware)
@@ -63,14 +62,14 @@ Older reference (GTX 1660 SUPER): 4K direct peaked at 312 MiB VRAM; through the 
 Grab the finished installer:
 
 ```
-dist\M7Wallpaper-Setup.exe
+dist\VNWallpaper-Setup.exe
 ```
 
-Per-user install (no admin), Start-menu shortcut, automatic start at sign-in, clean uninstall. Idhar se seedha chalao — **Install** → Studio khulta hai → apna video import karo → wallpaper set ho gaya. 🎉
+Per-user install (no admin), Start-menu shortcut, automatic start at sign-in, clean uninstall. Run **Install** → Studio opens → import your video → wallpaper is set. 🎉
 
 ## 🚀 Quick start
 
-1. Run `M7Wallpaper-Setup.exe` (or start `m7wall-studio.exe` from a release folder).
+1. Run `VNWallpaper-Setup.exe` (or start `m7wall-studio.exe` from a release folder).
 2. Click **＋ Import** and pick videos or shaders from your disk.
 3. Hover a card for a live preview, click it to apply.
 4. Close Studio whenever — the daemon keeps playing. Stop it anytime from the tray icon (**Exit**).
@@ -107,7 +106,7 @@ Install [Inno Setup 6 or 7](https://jrsoftware.org/inno-setup/downloads), then r
 .\installer\build.ps1
 ```
 
-`build.ps1` auto-locates `ISCC.exe`, downloads and SHA-256 verifies DXC v1.10.2611 if `-DxcDirectory` is omitted, precompiles the 3 example shaders to `.spv`, and builds **`dist\M7Wallpaper-Setup.exe`** within the 13 MiB size budget (automatically omitting `dxc.exe` / `dxcompiler.dll` if bundling them would exceed 13 MiB). You can also pass `-DxcDirectory` and `-InnoCompiler` explicitly. (Inno Setup has separate commercial-use terms — check before commercial builds. The M7Wallpaper source stays MIT.)
+`build.ps1` auto-locates `ISCC.exe`, downloads and SHA-256 verifies DXC v1.10.2611 if `-DxcDirectory` is omitted, precompiles the 3 example shaders to `.spv`, and builds **`dist\VNWallpaper-Setup.exe`** within the 13 MiB size budget (automatically omitting `dxc.exe` / `dxcompiler.dll` if bundling them would exceed 13 MiB). You can also pass `-DxcDirectory` and `-InnoCompiler` explicitly.
 
 ## 🗂️ Project layout
 
@@ -132,5 +131,5 @@ MIT — see [LICENSE](LICENSE). Third-party libraries and the bundled DXC compil
 
 <div align="center">
   <br>
-  Made by <a href="https://github.com/aamir-dev7">Minato Dev7</a> · <a href="https://www.youtube.com/@Minatodev7">YouTube</a>
+  Made by <a href="https://discord.gg/f5XRehMpz4">VN Wallpaper</a> · <a href="https://discord.gg/f5XRehMpz4">Discord</a>
 </div>

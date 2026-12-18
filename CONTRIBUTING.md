@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve M7Wallpaper. The project currently targets Windows x64 and Rust 2024.
+Thanks for helping improve VN Wallpaper. The project currently targets Windows x64 and Rust 2024.
 
 Before opening a pull request:
 

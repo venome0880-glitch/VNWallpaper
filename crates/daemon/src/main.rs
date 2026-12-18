@@ -96,7 +96,7 @@ fn run() -> Result<()> {
             let _ = send(&Command::Exit);
             return Ok(());
         }
-        Some(_) => bail!("Unknown M7Wall command"),
+        Some(_) => bail!("Unknown VN Wallpaper command"),
         None => {}
     }
     // Enforce a single daemon instance cleanly so logon + Studio launches never race on the pipe.
@@ -457,7 +457,7 @@ struct Tray {
 impl Tray {
     fn new(endpoint: Endpoint, has_wallpapers: bool) -> Result<Self> {
         let menu = Menu::new();
-        let open = MenuItem::new("Open M7Wallpaper", true, None);
+        let open = MenuItem::new("Open VN Wallpaper", true, None);
         let toggle = MenuItem::new("Pause", has_wallpapers, None);
         let next = MenuItem::new("Next Wallpaper", has_wallpapers, None);
         let exit = MenuItem::new("Exit", true, None);
@@ -500,7 +500,7 @@ impl Tray {
         let icon = Icon::from_rgba(bytes, info.width, info.height)?;
         let icon = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
-            .with_tooltip("M7Wallpaper")
+            .with_tooltip("VN Wallpaper")
             .with_icon(icon)
             .build()?;
         Ok(Self {
@@ -517,7 +517,7 @@ fn open_studio() -> Result<()> {
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .context("Launch M7Wallpaper Studio")?;
+        .context("Launch VN Wallpaper Studio")?;
     Ok(())
 }
 

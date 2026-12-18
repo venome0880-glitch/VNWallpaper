@@ -23,8 +23,8 @@ use windows::{
 
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 const GITHUB_API_HOST: &str = "api.github.com";
-const GITHUB_LATEST_PATH: &str = "/repos/aamir-dev7/M7Wall/releases/latest";
-const INSTALLER_ASSET_NAME: &str = "M7Wallpaper-Setup.exe";
+const GITHUB_LATEST_PATH: &str = "/repos/venome0880-glitch/VNWallpaper/releases/latest";
+const INSTALLER_ASSET_NAME: &str = "VNWallpaper-Setup.exe";
 const CHECKSUM_ASSET_NAME: &str = "SHA256SUMS.txt";
 const MIN_INSTALLER_BYTES: u64 = 1_000_000;
 const MAX_INSTALLER_BYTES: u64 = 100 * 1024 * 1024;
@@ -202,7 +202,7 @@ pub fn cleanup_old_updates() {
             let _ = fs::remove_file(&path);
             continue;
         }
-        if let Some(rest) = name.strip_prefix("M7Wallpaper-Setup-")
+        if let Some(rest) = name.strip_prefix("VNWallpaper-Setup-")
             && let Some(ver_str) = rest.strip_suffix(".exe")
             && let (Some(found), Some(cur)) = (Version::parse(ver_str), current)
             && found <= cur
@@ -270,7 +270,7 @@ pub fn check_latest() -> Result<Option<UpdateInfo>> {
         .assets
         .iter()
         .find(|asset| asset.name.eq_ignore_ascii_case(INSTALLER_ASSET_NAME))
-        .context("Release is missing M7Wallpaper-Setup.exe")?;
+        .context("Release is missing VNWallpaper-Setup.exe")?;
     let checksum_asset = release
         .assets
         .iter()
@@ -287,7 +287,7 @@ pub fn check_latest() -> Result<Option<UpdateInfo>> {
     let sums_bytes = fetch_bytes(&checksum_asset.browser_download_url, 64 * 1024)?;
     let sums_text = String::from_utf8(sums_bytes).context("SHA256SUMS.txt must be UTF-8")?;
     let expected_sha256 = parse_sha256sums(&sums_text, INSTALLER_ASSET_NAME)
-        .context("SHA256SUMS.txt does not contain a valid digest for M7Wallpaper-Setup.exe")?;
+        .context("SHA256SUMS.txt does not contain a valid digest for VNWallpaper-Setup.exe")?;
     Ok(Some(UpdateInfo {
         version: remote.to_string(),
         tag: release.tag_name,
@@ -307,7 +307,7 @@ pub fn download_and_verify(
     }
     let dir = updates_dir()?;
     fs::create_dir_all(&dir)?;
-    let final_path = dir.join(format!("M7Wallpaper-Setup-{}.exe", info.version));
+    let final_path = dir.join(format!("VNWallpaper-Setup-{}.exe", info.version));
     if let Ok(meta) = fs::metadata(&final_path)
         && meta.is_file()
         && meta.len() >= MIN_INSTALLER_BYTES
@@ -317,7 +317,7 @@ pub fn download_and_verify(
         on_progress(meta.len(), meta.len());
         return Ok(final_path);
     }
-    let part_path = dir.join(format!("M7Wallpaper-Setup-{}.exe.part", info.version));
+    let part_path = dir.join(format!("VNWallpaper-Setup-{}.exe.part", info.version));
     let _ = fs::remove_file(&part_path);
     let download_res = (|| -> Result<()> {
         let mut file = OpenOptions::new()
@@ -371,7 +371,7 @@ pub fn launch_silent_installer(installer_path: &Path) -> Result<()> {
         .and_then(|n| n.to_str())
         .context("Invalid installer filename")?;
     anyhow::ensure!(
-        name.starts_with("M7Wallpaper-Setup-") && name.ends_with(".exe"),
+        name.starts_with("VNWallpaper-Setup-") && name.ends_with(".exe"),
         "Unexpected updater executable name"
     );
     Command::new(&validated)
@@ -562,7 +562,7 @@ fn stream_https_to_writer<W: Write>(
     writer: &mut W,
     mut on_progress: impl FnMut(u64, u64),
 ) -> Result<u64> {
-    let agent = wide_null(&format!("M7Wallpaper/{CURRENT_VERSION}"));
+    let agent = wide_null(&format!("VNWallpaper/{CURRENT_VERSION}"));
     // SAFETY: Creates a WinHTTP session with OS proxy auto-detection.
     let session = WinHttpHandle(unsafe {
         WinHttpOpen(
@@ -691,13 +691,13 @@ mod tests {
 
     #[test]
     fn parse_sha256sums_extracts_installer_digest() {
-        let body = "8a8435c8cf90cfa7cf94a515a2bceebef31ca1e2087ff5b9764b21ea41dd4112 *M7Wallpaper-Setup.exe\n";
+        let body = "8a8435c8cf90cfa7cf94a515a2bceebef31ca1e2087ff5b9764b21ea41dd4112 *VNWallpaper-Setup.exe\n";
         assert_eq!(
             parse_sha256sums(body, INSTALLER_ASSET_NAME).as_deref(),
             Some("8a8435c8cf90cfa7cf94a515a2bceebef31ca1e2087ff5b9764b21ea41dd4112")
         );
         assert_eq!(
-            parse_sha256sums("deadbeef *M7Wallpaper-Setup.exe", INSTALLER_ASSET_NAME),
+            parse_sha256sums("deadbeef *VNWallpaper-Setup.exe", INSTALLER_ASSET_NAME),
             None
         );
         assert_eq!(
@@ -712,22 +712,22 @@ mod tests {
     #[test]
     fn trusted_github_url_checks_https_and_host() {
         assert!(is_trusted_github_url(
-            "https://api.github.com/repos/aamir-dev7/M7Wall/releases/latest"
+            "https://api.github.com/repos/venome0880-glitch/VNWallpaper/releases/latest"
         ));
         assert!(is_trusted_github_url(
-            "https://github.com/aamir-dev7/M7Wall/releases/download/v0.1.2/M7Wallpaper-Setup.exe"
+            "https://github.com/venome0880-glitch/VNWallpaper/releases/download/v0.1.2/VNWallpaper-Setup.exe"
         ));
         assert!(is_trusted_github_url(
             "https://objects.githubusercontent.com/some/asset"
         ));
         assert!(!is_trusted_github_url(
-            "http://github.com/aamir-dev7/M7Wall"
+            "http://github.com/venome0880-glitch/VNWallpaper"
         ));
         assert!(!is_trusted_github_url(
-            "https://evil.com/M7Wallpaper-Setup.exe"
+            "https://evil.com/VNWallpaper-Setup.exe"
         ));
         assert!(!is_trusted_github_url(
-            "https://github.com@evil.com/M7Wallpaper-Setup.exe"
+            "https://github.com@evil.com/VNWallpaper-Setup.exe"
         ));
     }
 

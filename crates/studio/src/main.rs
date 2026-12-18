@@ -58,7 +58,7 @@ fn main() {
             let _ = fs::write(dir.join("studio-error.log"), &message);
         }
         show_fatal_error(&format!(
-            "M7Wallpaper Studio could not start.\n\n{message}\n\nCheck %APPDATA%\\M7Wall\\logs\\studio.log for details."
+            "VN Wallpaper Studio could not start.\n\n{message}\n\nCheck %APPDATA%\\M7Wall\\logs\\studio.log for details."
         ));
     }
 }
@@ -77,7 +77,7 @@ fn install_panic_hook() {
 }
 
 fn show_fatal_error(message: &str) {
-    let title: Vec<u16> = "M7Wallpaper Studio\0".encode_utf16().collect();
+    let title: Vec<u16> = "VN Wallpaper Studio\0".encode_utf16().collect();
     let mut body: Vec<u16> = message.encode_utf16().collect();
     body.push(0);
     // SAFETY: Both pointers reference null-terminated UTF-16 buffers valid for the call.
@@ -184,7 +184,7 @@ fn select_best_adapter(
     pool.into_iter()
         .max_by_key(score)
         .cloned()
-        .ok_or_else(|| "No compatible graphics adapter found for M7Wallpaper Studio".to_string())
+        .ok_or_else(|| "No compatible graphics adapter found for VN Wallpaper Studio".to_string())
 }
 
 fn launch() -> eframe::Result {
@@ -291,7 +291,7 @@ fn build_native_options(transparent: bool, backends: wgpu::Backends) -> eframe::
 fn run_studio(transparent: bool, backends: wgpu::Backends) -> eframe::Result {
     let options = build_native_options(transparent, backends);
     eframe::run_native(
-        "M7Wallpaper",
+        "VN Wallpaper",
         options,
         Box::new(move |cc| {
             style::style(&cc.egui_ctx);
@@ -364,7 +364,7 @@ fn find_existing_studio_window() -> Option<HWND> {
             return BOOL(1);
         }
         let title = String::from_utf16_lossy(&buf[..len as usize]);
-        if title == "M7Wallpaper" && is_existing_studio_process(hwnd) {
+        if title == "VN Wallpaper" && is_existing_studio_process(hwnd) {
             // SAFETY: `lparam` points to `found` for the duration of `EnumWindows`.
             unsafe {
                 *(lparam.0 as *mut HWND) = hwnd;
@@ -395,7 +395,7 @@ fn focus_existing_studio() {
 }
 
 fn open_discord() -> anyhow::Result<()> {
-    let url: Vec<u16> = "https://discord.gg/wKncq53GpF\0".encode_utf16().collect();
+    let url: Vec<u16> = "https://discord.gg/f5XRehMpz4\0".encode_utf16().collect();
     // SAFETY: The operation and URL are null-terminated buffers kept live for the call.
     let result = unsafe {
         ShellExecuteW(
@@ -408,7 +408,7 @@ fn open_discord() -> anyhow::Result<()> {
         )
     };
     if result.0 as usize <= 32 {
-        anyhow::bail!("Windows could not open the M7Wallpaper Discord invite.");
+        anyhow::bail!("Windows could not open the VN Wallpaper Discord invite.");
     }
     Ok(())
 }
@@ -601,7 +601,7 @@ impl Studio {
                 ui.horizontal(|ui| {
                     ui.spinner();
                     ui.add_space(10.0);
-                    ui.heading(format!("Installing M7Wallpaper v{version}..."));
+                    ui.heading(format!("Installing VN Wallpaper v{version}..."));
                 });
                 ui.add_space(6.0);
                 ui.label(
@@ -784,7 +784,7 @@ impl Studio {
         ui.put(
             rect(r.left() + 54.0, r.center().y - 13.0, 157.0, 26.0),
             egui::Label::new(
-                egui::RichText::new("M7Wallpaper")
+                egui::RichText::new("VN Wallpaper")
                     .size(20.0)
                     .strong()
                     .color(TEXT),
@@ -915,7 +915,7 @@ impl eframe::App for Studio {
                     self.update_state = UpdateState::UpToDate;
                     if manual {
                         self.notice =
-                            Some(("M7Wallpaper is up to date.".into(), false, Instant::now()));
+                            Some(("VN Wallpaper is up to date.".into(), false, Instant::now()));
                     }
                 }
                 UpdateEvent::PortableAvailable { version } => {
@@ -1019,7 +1019,7 @@ impl eframe::App for Studio {
                 nav_ui.scope_id().with("discord-invite"),
                 egui::Sense::click(),
             )
-            .on_hover_text("Join the M7Wallpaper Discord");
+            .on_hover_text("Join the VN Wallpaper Discord");
         nav_ui
             .painter()
             .circle_filled(discord.center(), 18.0, Color32::from_rgb(88, 101, 242));

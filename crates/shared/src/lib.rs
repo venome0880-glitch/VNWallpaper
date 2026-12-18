@@ -635,7 +635,7 @@ fn latest_setup_log() -> Option<(String, Vec<String>)> {
 /// ready to paste into Discord or GitHub Issues.
 pub fn build_support_report(version: &str, snapshot: Option<&Snapshot>) -> String {
     let mut out = String::new();
-    out.push_str("M7Wallpaper Diagnostic Report\n");
+    out.push_str("VN Wallpaper Diagnostic Report\n");
     out.push_str("===========================\n");
     out.push_str(&format!(
         "App Version : v{version} (installed: {})\n",

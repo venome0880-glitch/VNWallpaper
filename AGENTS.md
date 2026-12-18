@@ -1,4 +1,4 @@
-# M7Wall
+# VN Wallpaper
 
 Use Rust 2024 on Windows x64. Keep the wallpaper engine and tray in the daemon. Keep the studio in a separate process and use the shared named-pipe protocol for mutations. Closing Studio must leave the daemon alive.
 

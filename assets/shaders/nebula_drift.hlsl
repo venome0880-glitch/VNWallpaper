@@ -1,4 +1,4 @@
-// M7Wallpaper example shader: nebula_drift.hlsl
+// VN Wallpaper example shader: nebula_drift.hlsl
 // Deep-space nebula with domain-warped gas clouds, three parallax star layers
 // that lean toward your pointer, and a bass-driven glow pulse.
 // Contract: M7Uniforms cbuffer, fs_main entry (see assets/shaders/uniforms.wgsl).

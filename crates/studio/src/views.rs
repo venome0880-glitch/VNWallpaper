@@ -661,7 +661,7 @@ impl Studio {
     fn settings(&mut self, ui: &mut Ui) {
         group(ui, "Windows integration", |ui| {
             let startup = self.snapshot.startup;
-            if setting(ui, "Start M7Wallpaper with Windows", startup) {
+            if setting(ui, "Start VN Wallpaper with Windows", startup) {
                 self.command(Command::SetStartup(!startup));
             }
             let hotkey = self.snapshot.config.hotkey;
@@ -760,7 +760,7 @@ impl Studio {
                     ui.label(format!("Installing verified update v{version}..."));
                 }
                 UpdateState::UpToDate => {
-                    ui.label("You are running the latest M7Wallpaper release.");
+                    ui.label("You are running the latest VN Wallpaper release.");
                 }
                 UpdateState::PortableAvailable { version } => {
                     ui.label(format!(

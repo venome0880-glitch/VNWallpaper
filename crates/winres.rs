@@ -29,8 +29,8 @@ fn main() -> std::io::Result<()> {
         }
         resources
             .set_icon(&icon.to_string_lossy())
-            .set("ProductName", "M7Wallpaper")
-            .set("CompanyName", "Minato Dev7")
+            .set("ProductName", "VN Wallpaper")
+            .set("CompanyName", "VN Wallpaper")
             .set("FileDescription", env!("CARGO_PKG_NAME"));
         resources.compile()?;
     }

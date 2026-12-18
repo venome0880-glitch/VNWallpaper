@@ -33,8 +33,8 @@ use windows::{
 };
 
 const RUN_KEY: windows::core::PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
-const TASK_NAME: &str = "\\M7Wallpaper";
-const APP_NAME: windows::core::PCWSTR = w!("M7Wallpaper");
+const TASK_NAME: &str = "\\VNWallpaper";
+const APP_NAME: windows::core::PCWSTR = w!("VN Wallpaper");
 const LEGACY_APP_NAME: windows::core::PCWSTR = w!("M7Wall");
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -280,7 +280,7 @@ fn register_scheduled_task(validated_exe: &Path) -> anyhow::Result<()> {
     let output = task_command(["/Create", "/TN", TASK_NAME, "/XML", path, "/F"])?;
     if !output.status.success() {
         anyhow::bail!(
-            "Could not register the M7Wallpaper logon task: {}",
+            "Could not register the VN Wallpaper logon task: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         );
     }
@@ -321,7 +321,7 @@ pub fn set_startup(exe: Option<&Path>) -> anyhow::Result<()> {
             let output = task_command(["/Delete", "/TN", TASK_NAME, "/F"])?;
             if !output.status.success() {
                 anyhow::bail!(
-                    "Could not remove the M7Wallpaper logon task: {}",
+                    "Could not remove the VN Wallpaper logon task: {}",
                     String::from_utf8_lossy(&output.stderr).trim()
                 );
             }

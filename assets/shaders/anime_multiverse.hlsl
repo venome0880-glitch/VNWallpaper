@@ -1,4 +1,4 @@
-// M7Wallpaper example shader: anime_multiverse.hlsl
+// VN Wallpaper example shader: anime_multiverse.hlsl
 // Night ocean under a ringed moon. Your cursor carries a swirling chakra orb;
 // hold the left button to charge a rasengan-style energy ball with shockwave
 // rings, and fire wisps orbit the pointer while it is on the display.

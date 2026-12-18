@@ -47,20 +47,20 @@ foreach ($name in 'anime_multiverse', 'nebula_drift', 'synthwave_grid') {
 & (Join-Path $PSScriptRoot 'build.ps1') -DxcDirectory $dxc -InnoCompiler (Join-Path $inno 'ISCC.exe')
 
 $dist = Join-Path $root 'dist'
-$setup = Join-Path $dist 'M7Wallpaper-Setup.exe'
+$setup = Join-Path $dist 'VNWallpaper-Setup.exe'
 $maxSetupBytes = 13631488
 $setupLength = (Get-Item -LiteralPath $setup).Length
 if ($setupLength -gt $maxSetupBytes) {
-    throw "M7Wallpaper-Setup.exe exceeds 13 MiB limit ($setupLength > $maxSetupBytes bytes)"
+    throw "VNWallpaper-Setup.exe exceeds 13 MiB limit ($setupLength > $maxSetupBytes bytes)"
 }
 $checksum = (Get-FileHash -LiteralPath $setup).Hash.ToLowerInvariant()
 
 $arguments = '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'
 $install = Start-Process -FilePath $setup -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
-if ($install.ExitCode -ne 0) { throw "M7Wallpaper installation failed: $($install.ExitCode)" }
+if ($install.ExitCode -ne 0) { throw "VN Wallpaper installation failed: $($install.ExitCode)" }
 
-$app = Join-Path $env:LOCALAPPDATA 'Programs\M7Wallpaper'
-$stage = Join-Path $dist 'M7Wallpaper-Release'
+$app = Join-Path $env:LOCALAPPDATA 'Programs\VNWallpaper'
+$stage = Join-Path $dist 'VNWallpaper-Release'
 foreach ($file in Get-ChildItem -LiteralPath $stage -Recurse -File) {
     $relative = $file.FullName.Substring($stage.Length + 1)
     if ((Get-FileHash -LiteralPath (Join-Path $app $relative)).Hash -ne (Get-FileHash -LiteralPath $file.FullName).Hash) {
@@ -69,34 +69,34 @@ foreach ($file in Get-ChildItem -LiteralPath $stage -Recurse -File) {
 }
 
 $expectedDaemon = Join-Path $app 'm7wall-daemon.exe'
-$task = Get-ScheduledTask -TaskName 'M7Wallpaper' -ErrorAction SilentlyContinue
+$task = Get-ScheduledTask -TaskName 'VNWallpaper' -ErrorAction SilentlyContinue
 if ($task) {
     if ($task.State -eq 'Disabled' -or $task.Actions.Execute -ne $expectedDaemon -or
         $task.Settings.DisallowStartIfOnBatteries -or $task.Settings.StopIfGoingOnBatteries -or
         $task.Settings.ExecutionTimeLimit -ne 'PT0S' -or $task.Triggers[0].CimClass.CimClassName -ne 'MSFT_TaskLogonTrigger') {
-        throw 'Unexpected M7Wallpaper startup task'
+        throw 'Unexpected VN Wallpaper startup task'
     }
     Write-Host 'Installed file hashes and startup scheduled task verified.'
 } else {
     $runKeyPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-    $runValue = (Get-ItemProperty -Path $runKeyPath -Name 'M7Wallpaper' -ErrorAction SilentlyContinue).M7Wallpaper
+    $runValue = (Get-ItemProperty -Path $runKeyPath -Name 'VN Wallpaper' -ErrorAction SilentlyContinue).'VN Wallpaper'
     if (-not $runValue -or $runValue.Trim('"') -ne $expectedDaemon) {
-        throw 'Missing M7Wallpaper startup scheduled task and HKCU Run fallback'
+        throw 'Missing VN Wallpaper startup scheduled task and HKCU Run fallback'
     }
     Write-Host 'Installed file hashes and HKCU Run startup fallback verified.'
 }
 
 $uninstaller = Join-Path $app 'unins000.exe'
 $uninstall = Start-Process -FilePath $uninstaller -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
-$remainingTask = Get-ScheduledTask -TaskName 'M7Wallpaper' -ErrorAction SilentlyContinue
-$remainingRunValue = (Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'M7Wallpaper' -ErrorAction SilentlyContinue).M7Wallpaper
+$remainingTask = Get-ScheduledTask -TaskName 'VNWallpaper' -ErrorAction SilentlyContinue
+$remainingRunValue = (Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'VN Wallpaper' -ErrorAction SilentlyContinue).'VN Wallpaper'
 if ($uninstall.ExitCode -ne 0 -or $remainingTask -or $remainingRunValue -or
     (Test-Path -LiteralPath $expectedDaemon)) {
-    throw 'M7Wallpaper uninstall did not remove the app and startup entry'
+    throw 'VN Wallpaper uninstall did not remove the app and startup entry'
 }
 Write-Host 'Uninstall removed the application and startup entry.'
 
 if ((Get-FileHash -LiteralPath $setup).Hash.ToLowerInvariant() -ne $checksum) {
     throw 'Setup hash changed during verification'
 }
-"$checksum *M7Wallpaper-Setup.exe" | Set-Content -LiteralPath (Join-Path $dist 'SHA256SUMS.txt') -Encoding ascii
+"$checksum *VNWallpaper-Setup.exe" | Set-Content -LiteralPath (Join-Path $dist 'SHA256SUMS.txt') -Encoding ascii

@@ -6,7 +6,7 @@ resolver = "3"
 version = "0.1.4"
 edition = "2024"
 rust-version = "1.95"
-authors = ["Minato Dev7"]
+authors = ["VN Wallpaper"]
 license = "MIT"
 
 [workspace.dependencies]

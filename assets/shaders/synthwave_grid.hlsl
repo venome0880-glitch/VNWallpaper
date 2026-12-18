@@ -1,4 +1,4 @@
-// M7Wallpaper example shader: synthwave_grid.hlsl
+// VN Wallpaper example shader: synthwave_grid.hlsl
 // Retro sunset over an endless perspective grid. The sun breathes with the
 // bass, the grid scrolls toward you, and holding the pointer sends a pulse
 // wave down the floor. Move the mouse to lean the horizon.
