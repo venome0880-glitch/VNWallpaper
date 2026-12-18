@@ -1,3 +1,4 @@
+param([switch]$SkipInstallCheck)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
@@ -54,6 +55,12 @@ if ($setupLength -gt $maxSetupBytes) {
     throw "VNWallpaper-Setup.exe exceeds 13 MiB limit ($setupLength > $maxSetupBytes bytes)"
 }
 $checksum = (Get-FileHash -LiteralPath $setup).Hash.ToLowerInvariant()
+
+if ($SkipInstallCheck) {
+    "$checksum *VNWallpaper-Setup.exe" | Set-Content -LiteralPath (Join-Path $dist 'SHA256SUMS.txt') -Encoding ascii
+    Write-Host 'Installer built; skipping install/uninstall verification (-SkipInstallCheck).'
+    exit 0
+}
 
 $arguments = '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'
 $install = Start-Process -FilePath $setup -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden

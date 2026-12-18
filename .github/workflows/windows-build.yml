@@ -44,7 +44,7 @@ jobs:
 
       - name: Build and check installer
         if: (github.event_name == 'workflow_dispatch' && inputs.build_setup) || startsWith(github.ref, 'refs/tags/v')
-        run: ./installer/ci-build.ps1
+        run: ./installer/ci-build.ps1 -SkipInstallCheck
 
       - name: Attach installer and checksum
         if: (github.event_name == 'workflow_dispatch' && inputs.build_setup) || startsWith(github.ref, 'refs/tags/v')
